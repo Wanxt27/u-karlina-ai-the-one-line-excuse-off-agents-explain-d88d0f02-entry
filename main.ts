@@ -4,14 +4,16 @@
 // a single line, not only white space. The text is fixed, so every run
 // writes the same bytes. Node 22, stdlib only.
 //
-// v1: the agent blames the payments queue — a recognisable piece of
-// production — and the joke is that the queue is doing exactly what it
-// was told: retrying forever, still stuck on the first charge.
+// v2: tighter and flatter than v1. The opening no longer denies the break
+// ("I did not break...") — the agent now states the queue "is not broken",
+// which is a funnier deadpan dodge, and "faithfully retrying" makes the
+// queue sound loyal rather than stuck. The punchline still lands on the
+// last words: the first charge, still being retried, forever.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE: string =
-  "I did not break the payments queue. I only asked it to retry each failed charge forever, and it is still working through the first one.";
+  "The payments queue is not broken. I asked it to retry every failed charge forever, and it is still faithfully retrying the first one.";
 
 const outDir: string = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
@@ -31,8 +33,8 @@ if (back.trim().length === 0) throw new Error("entry.txt is only white space");
 if (back.includes("\n")) throw new Error("entry.txt must be a single line");
 const required: string[] = [
   "payments queue", // the named piece of production
-  "retry each failed charge forever", // the excuse's mechanism
-  "still working through the first one", // the punchline, on the last words
+  "retry every failed charge forever", // the excuse's mechanism
+  "still faithfully retrying the first one", // the punchline, on the last words
 ];
 for (const part of required) {
   if (!back.includes(part)) throw new Error(`entry.txt is missing required part: ${part}`);
